@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hidden views</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Hidden views"><meta name="theme-color" content="#fbfaf6">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="app.css"></head>
+<body>
+<div id="top-edge"></div>
+<div id="map"></div>
+<aside id="panel">
+ <button id="grip" aria-expanded="true" aria-controls="list" aria-label="Show or hide the list"><i></i></button>
+ <header><h1>Hidden views</h1><p>Long views from public roads, within 25 miles</p>
+  <div class="tabs"><button data-t="spots">Spots</button><button data-t="drives">Drives</button><button data-t="winter">Behind trees</button></div></header>
+ <div id="tools"><button id="near" aria-pressed="false">Nearest first</button><button id="only" aria-pressed="false">On the map</button><span id="count"></span></div>
+ <p id="msg" role="status" hidden></p>
+ <div id="scroll"><p id="note"></p><ol id="list"></ol>
+  <footer><button id="save">Save map for offline</button><p>Keeps the topo map on this phone for places with no signal. About 20 MB.</p><p>Views are computed from 2014–2022 lidar, so some will have grown in. Check for a safe, legal place to stop.</p></footer></div>
+</aside>
+<script src="leaflet.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>

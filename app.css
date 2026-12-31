@@ -1,0 +1,41 @@
+:root{--bg:#fbfaf6;--ink:#24302b;--dim:#5b6761;--line:#dcddd3;--hot:#b93c0b;--sel:#f0ede2}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-columns:360px 1fr;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+#top-edge,#grip{display:none}
+#panel{order:-1;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);background:var(--bg)}
+header{padding:16px 18px 10px}h1{font-size:20px;margin:0 0 2px}header p{margin:0;color:var(--dim);font-size:13px}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button,#tools button,#save{min-height:44px;padding:0 10px;border:1px solid var(--line);background:none;border-radius:8px;color:var(--dim)}
+.tabs button{flex:1}
+[aria-pressed=true]{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
+#tools{display:flex;gap:6px;align-items:center;padding:0 18px 12px;border-bottom:1px solid var(--line)}#count{margin-left:auto;color:var(--dim);font-size:13px}
+#msg{margin:0;padding:9px 18px;background:#fff1d6;font-size:14px}
+#scroll{overflow:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#note{margin:0;padding:10px 18px;font-size:13px;color:var(--dim)}
+ol{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--line)}
+.row{width:100%;display:grid;grid-template-columns:38px 1fr auto;gap:8px;text-align:left;background:none;border:0;padding:12px 18px}
+.row[aria-current=true]{background:var(--sel)}@media(hover:hover){.row:hover{background:var(--sel)}}
+.row b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--hot)}.row strong{display:block;font-weight:600}.row small{color:var(--dim);font-size:13px}.row em{font-style:normal;font-size:14px;color:var(--dim);white-space:nowrap}
+.links{padding:0 18px 14px 64px;background:var(--sel);display:flex;gap:8px}
+.links a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:8px;border:1px solid var(--hot);color:var(--hot);text-decoration:none;font-weight:600}
+.links a:first-child{background:var(--hot);color:#fff}
+footer{padding:18px 18px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}footer p{margin:8px 0 0;font-size:13px;color:var(--dim)}#save{width:100%;color:var(--ink)}
+#map{min-height:0;background:#e8e8df;z-index:0}.leaflet-control-layers{font:14px system-ui}
+.key{background:var(--bg);padding:7px 10px;border-radius:6px;font-size:12px;box-shadow:0 1px 4px #0003}.key i{display:block;height:6px;width:130px;border-radius:3px;margin:4px 0;background:linear-gradient(90deg,#f2c14e,#e8702a,#a4133c)}.key span{display:flex;justify-content:space-between}
+.locate{width:44px;height:44px;border:0;border-radius:8px;background:#fff;box-shadow:0 1px 5px #0006;display:grid;place-items:center}.locate svg{width:22px;height:22px;fill:none;stroke:#1769d2;stroke-width:2}
+@media(max-width:720px){
+ body{display:block}#map{position:fixed;inset:0}
+ #top-edge{display:block;position:fixed;z-index:5;top:0;left:0;right:0;height:max(11px,env(safe-area-inset-top));background:var(--bg);pointer-events:none}
+ .leaflet-top{top:max(11px,env(safe-area-inset-top))}.leaflet-bottom{bottom:var(--sheet)}.key,.leaflet-control-zoom{display:none}
+ .leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}
+ #panel{--h:54dvh;position:fixed;z-index:4;left:0;right:0;bottom:0;height:var(--h);border:0;border-radius:16px 16px 0 0;box-shadow:0 -2px 16px #0003;transition:height .22s}
+ #panel.low{--h:calc(200px + env(safe-area-inset-bottom))}
+ #grip{display:grid;place-items:center;flex:none;width:100%;height:30px;border:0;background:none}#grip i{width:44px;height:5px;border-radius:3px;background:#c4c7bb}
+ header{padding:0 14px 8px}h1,header p{display:none}.tabs{margin:0}#tools{padding:0 14px 8px}
+ .row{padding:12px 14px}.links{padding:0 14px 14px 60px}#note{padding:10px 14px}
+ #panel.low #note,#panel.low footer{display:none}
+ #panel.low.picked header,#panel.low.picked #tools{display:none}#panel.low.picked li:not(.on){display:none}#panel.low.picked li{border:0}#panel.low.picked .row,#panel.low.picked .links{background:none}
+}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
